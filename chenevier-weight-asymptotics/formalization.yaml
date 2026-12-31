@@ -1,0 +1,142 @@
+version: "v0.4"
+project:
+  name: "Coefficient asymptotics for Chenevier’s weight and Xu’s conjecture"
+  description: "For every real parameter q, consider the unique monic orthogonal polynomials Qₙ for the weight (arcsin(x)/x)ᑫ on (−1, 1), with the weight continuously extended at zero. Their values at 1 are strictly positive. The associated coefficients dₙ(q) = 1 − 2Qₙ₊₁(1)/Qₙ(1) satisfy the expansion dₙ(q) = −1/(2n+1) + (q/n²)(log(n)/π² + C) + O(log²(n)/n³), uniformly for q in any bounded real interval and all integers n ≥ 2. The constant C is given by the explicit convergent integral in Equation (1) of the paper. The specialization q = 1 establishes the asymptotic formula conjectured by Xu, with the constant determined by his first variation."
+  authors:
+    - "David Figueiras-Garcia"
+  responsible_maintainers:
+    - "David Figueiras-Garcia"
+  license: "MIT"
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.SP"
+  msc2020:
+    - "42C05"
+    - "33C45"
+    - "41A60"
+    - "47B36"
+sources:
+  -
+    title: "Coefficient asymptotics for Chenevier's weight and related Jacobi-type weights"
+    authors:
+      - "David Figueiras-Garcia"
+    type: "paper"
+    relationship: "formalizes"
+    location: "Theorem 1. Preprint of 30 December 2026, https://github.com/davidfgarcia/public-chenevier-weight"
+    note: "Not peer reviewed. The paper is licensed under CC BY 4.0. The licence of this formalization does not cover the paper."
+  -
+    title: "Positivity and asymptotics for Chenevier's orthogonal polynomials"
+    authors:
+      - "S. Xu"
+    type: "paper"
+    relationship: "background"
+    location: "arXiv:2609.10328v1 (2026), Theorem 4.2, Lemma 4.3, Corollary 4.5, Conjecture 4.6 and Equation (79)"
+    note: "States the asymptotic conjecture and establishes the first variation at the Legendre weight."
+  -
+    title: "An automorphic generalization of the Hermite–Minkowski theorem"
+    authors:
+      - "G. Chenevier"
+    type: "paper"
+    relationship: "background"
+    location: "Duke Math. J. 169 (2020), 1039–1075. arXiv:1802.05066. DOI 10.1215/00127094-2019-0049"
+    note: "Provides the original mathematical context for Chenevier’s weight."
+  -
+    title: "Orthogonal Polynomials"
+    authors:
+      - "G. Szegő"
+    type: "book"
+    relationship: "background"
+    location: "Fourth edition, Amer. Math. Soc. Colloq. Publ. 23, 1975, Theorem 7.32.2"
+    note: "Provides classical bounds for Jacobi polynomials."
+  -
+    title: "Generalized Jacobi weights, Christoffel functions, and Jacobi polynomials"
+    authors:
+      - "T. Erdélyi"
+      - "A. P. Magnus"
+      - "P. Nevai"
+    type: "paper"
+    relationship: "background"
+    location: "SIAM J. Math. Anal. 25 (1994), 602–614, Theorem 1. DOI 10.1137/S0036141092236863"
+    note: "Provides explicit bounds for weighted Jacobi polynomials."
+  -
+    title: "NIST Digital Library of Mathematical Functions"
+    authors:
+      - "F. W. J. Olver et al., eds."
+    type: "other"
+    relationship: "background"
+    location: "Sections 14.10, 18.2, 18.3, 18.5, 18.8, 18.9, 19.5 and 19.12, and Equation (18.12.11)"
+    note: "Collects classical identities and asymptotic formulas for orthogonal polynomials and elliptic integrals."
+  -
+    title: "Norm-controlled inversion in smooth Banach algebras, II"
+    authors:
+      - "K. Gröchenig"
+      - "A. Klotz"
+    type: "paper"
+    relationship: "background"
+    location: "Math. Nachr. 287 (2014), 917–937. arXiv:1211.2974. DOI 10.1002/mana.201200312"
+    note: "Provides background on norm-controlled inversion of matrices with polynomial decay."
+  -
+    title: "Poisson brackets of orthogonal polynomials"
+    authors:
+      - "M. J. Cantero"
+      - "B. Simon"
+    type: "paper"
+    relationship: "background"
+    location: "J. Approx. Theory 158 (2009), 3–48. arXiv:math/0610989. DOI 10.1016/j.jat.2007.07.001"
+  -
+    title: "Generalized Toda flows"
+    authors:
+      - "D. C. Ong"
+      - "C. Remling"
+    type: "paper"
+    relationship: "background"
+    location: "Trans. Amer. Math. Soc. 371 (2019), 5069–5081. arXiv:1801.03053. DOI 10.1090/tran/7695"
+related_formalizations: []
+status:
+  scope: "The formalization covers the whole of Theorem 1, including uniformity in the deformation parameter and the explicit asymptotic constant. It also establishes integrability of the function defining that constant, existence and uniqueness of the monic orthogonal polynomials, and positivity of their endpoint values. The general recurrence coefficient estimates of Theorem A, the sharpness propositions, the extension to general even angular profiles, the refined parameter-dependent remainder and the numerical investigations are outside the submitted claims. No estimate for consecutive differences of the asymptotic remainder is claimed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "Classical.choice"
+    - "Quot.sound"
+    - "propext"
+  main_results:
+    -
+      declaration: "theorem_1_xus_asymptotic_conjecture"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "Classical.choice"
+        - "Quot.sound"
+        - "propext"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    -
+      method: "agent"
+      models:
+        - "claude-opus-5-6"
+        - "gpt-6.2-sol"
+      framework: "Galivan, with Codex, Claude Code and formalize-math-paper"
+      tool_setup: "Separate sessions for translation, comparison, blind reading, proof and review"
+    -
+      method: "manual"
+      tool_setup: "The author chose the claims, compared the readings with the paper and edited the public text"
+  notes: "Two models, gpt-6.2-sol and claude-opus-5-6, translated the statements without seeing each other's work. Where these translations differed, each model checked its own against the paper again, with a description of the differences. Lean did not confirm that the two translations of theorem_1_xus_asymptotic_conjecture agree, so the author was shown readings of both. Each reading was written from the Lean alone by the model that had not written it. The author compared the readings with the paper and approved them before any proof was attempted. The proofs were written by gpt-6.2-sol in 6 working sessions. No human Lean review is claimed."
+fidelity:
+  divergences: "The formal statement makes the existence, uniqueness and endpoint positivity of the orthogonal polynomials explicit, along with integrability of the function defining the asymptotic constant. Uniform big-O notation is expressed as an absolute error inequality with a positive constant independent of q and n. The asymptotic estimate agrees with Theorem 1. The proof follows the paper's overall argument, including its deformation in q, with these main departures. The bounds for the multiplication matrix at q = 0 are proved with a real integral representation of the square root and cosine expansions of the smooth remainder, in place of the paper's complex contour argument. The decay of inverse matrices is proved with a simpler interpolation bound. The classical Jacobi polynomial bounds that the paper cites are proved directly for the two weights that are needed. Other departures include elementary trigonometric bounds for integral convergence, positive definite moment systems for orthogonal polynomial existence, direct derivations of classical Legendre identities, Wallis bounds in place of Stirling's formula, direct convolution estimates for the singular integral, polynomial-space Chebyshev recurrence estimates in place of matrix compression, and mean value inequalities in place of the integral Gronwall and Taylor remainder arguments. Before the fifth proof session, Claude wrote a note with an alternative argument for the last matrix bounds. Codex read it and proved these bounds in a different way."
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-6"
+    - "gpt-6.2-sol"
+  notes: "The author checked the mathematical readings of the statements. The models checked the statements and the public text against Palomar's published rules. They also produced the work, so this is not an independent review."
+alignment:
+  statements:
+    -
+      source: "Theorem 1"
+      note: "The statement has no hypotheses and is a conjunction of two assertions. Notation: for real $q$ and real $x$, put $w_q(0) = 1$ and $w_q(x) = \\exp\\left(q \\log\\left(\\frac{\\arcsin x}{x}\\right)\\right)$ for $x \\neq 0$. For $0 < |x| < 1$ the quotient $\\arcsin x / x$ is positive, so there $w_q(x) = \\left(\\frac{\\arcsin x}{x}\\right)^q$. Put $$J(x) = \\frac{x}{\\sqrt{1-x^2}\\,\\arcsin x} + \\frac{1}{(\\arcsin x)^2} - \\frac{1}{x^2} - 1 - \\frac{2}{\\pi\\sqrt{1-x^2}}.$$ Let $\\gamma$ be the Euler-Mascheroni constant, let $\\log$ be the natural logarithm, and put $$c = \\frac{\\gamma + 4\\log 2}{\\pi^2} + \\frac{1}{2\\pi}\\int_{(0,1)} \\frac{J(x)}{\\sqrt{1-x^2}}\\,dx.$$ First assertion: the function $x \\mapsto J(x)/\\sqrt{1-x^2}$ is Lebesgue integrable on the open interval $(0,1)$. Second assertion: there is a family $Q$ assigning to every real $q$ and every natural number $n \\geq 0$ a polynomial $Q_{q,n}$ with real coefficients, with the following two properties. (a) For every real $q$ and every natural number $n$, the polynomial $Q_{q,n}$ is monic of degree $n$, and for every natural number $k < n$ the function $x \\mapsto Q_{q,n}(x)\\,x^k\\,w_q(x)$ is Lebesgue integrable on $(-1,1)$ with $\\int_{(-1,1)} Q_{q,n}(x)\\,x^k\\,w_q(x)\\,dx = 0$. Moreover $Q_{q,n}(1) > 0$, and every real polynomial $P$ that is monic of degree $n$ and satisfies the same integrability and vanishing conditions for all $k < n$ equals $Q_{q,n}$. (b) Put $D_{q,n} = 1 - 2\\,\\frac{Q_{q,n+1}(1)}{Q_{q,n}(1)}$. For every real $q_0 > 0$ there is a real $C > 0$ such that for every real $q$ with $|q| \\leq q_0$ and every natural number $n \\geq 2$, $$\\left| D_{q,n} - \\left( -\\frac{1}{2n+1} + \\frac{q}{n^2}\\left(\\frac{\\log n}{\\pi^2} + c\\right)\\right)\\right| \\leq \\frac{C (\\log n)^2}{n^3}.$$ The constant $C$ is chosen after $Q$ and $q_0$ but before $q$ and $n$, so it may depend on $q_0$ and does not depend on $q$ or $n$. No value or formula for $C$ is given."
+      lean: "theorem_1_xus_asymptotic_conjecture"
+      module: "Solution"
+      status: "proved"
