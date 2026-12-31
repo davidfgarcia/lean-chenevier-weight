@@ -1,0 +1,120 @@
+version: "v0.4"
+project:
+  name: "Sharp recurrence coefficient asymptotics for tilted Chenevier weights"
+  description: "For every real parameter q, consider the monic orthogonal polynomials Qₙ for the weight w(x) = exp(q log(arcsin(x)/x)) on (−1, 1), continuously extended at zero, and the orthonormal polynomials with positive leading coefficients for the weight (1−x)w(x). Writing aₙ(q) and bₙ(q) for the recurrence coefficients of the latter family and dₙ(q) = 1−2Qₙ₊₁(1)/Qₙ(1), it is proved that aₙ(q)² = (1−dₙ(q)²)/4 and bₙ(q) = (dₙ(q)−dₙ₊₁(q))/2 for every n ≥ 1. The off-diagonal coefficients satisfy aₙ(q) = aₙ(0) + q(log(n)/π² + C)/(4n³) + O(|q|(log n)²/n⁴), uniformly for |q| ≤ q₀ and n ≥ 2, for every q₀ > 0, where C is the explicit constant defined by the integral in the paper. For every fixed q ≠ 0, the upper limit of n³|bₙ(q)−bₙ(0)|/log n is at least |q|/π². The existence of both polynomial families, positivity of the monic polynomials at the endpoint 1, and integrability of the integrand defining C are also established."
+  authors:
+    - "David Figueiras-Garcia"
+  responsible_maintainers:
+    - "David Figueiras-Garcia"
+  license: "MIT"
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.SP"
+  msc2020:
+    - "42C05"
+    - "41A60"
+    - "47B36"
+sources:
+  -
+    title: "Coefficient asymptotics for Chenevier's weight and related Jacobi-type weights"
+    authors:
+      - "David Figueiras-Garcia"
+    type: "paper"
+    relationship: "formalizes"
+    location: "Proposition 10. Preprint of 30 December 2026, https://github.com/davidfgarcia/public-chenevier-weight"
+    note: "Not peer reviewed. The paper is licensed under CC BY 4.0. The licence of this formalization does not cover the paper."
+  -
+    title: "Positivity and asymptotics for Chenevier's orthogonal polynomials"
+    authors:
+      - "S. Xu"
+    type: "paper"
+    relationship: "background"
+    location: "arXiv:2609.10328v1 (2026), Theorem 4.2, Lemma 4.3, Corollary 4.5, Conjecture 4.6 and Equation (79)"
+    note: "Establishes first-variation results for the endpoint ratios and identifies the constant appearing in the asymptotic expansion."
+  -
+    title: "An automorphic generalization of the Hermite–Minkowski theorem"
+    authors:
+      - "G. Chenevier"
+    type: "paper"
+    relationship: "background"
+    location: "Duke Math. J. 169 (2020), 1039–1075. arXiv:1802.05066. DOI 10.1215/00127094-2019-0049"
+    note: "Provides the original mathematical setting for Chenevier's weight."
+  -
+    title: "Orthogonal Polynomials"
+    authors:
+      - "G. Szegő"
+    type: "book"
+    relationship: "background"
+    location: "Fourth edition, Amer. Math. Soc. Colloq. Publ. 23, 1975, Theorem 7.32.2"
+    note: "Provides classical bounds for Jacobi polynomials."
+  -
+    title: "NIST Digital Library of Mathematical Functions"
+    authors:
+      - "F. W. J. Olver et al."
+    type: "other"
+    relationship: "background"
+    location: "Sections 14.10, 18.2, 18.3, 18.5, 18.8, 18.9, 19.5, 19.12 and Equation (18.12.11)"
+    note: "Reference for classical orthogonal polynomial identities and special-function asymptotics."
+  -
+    title: "Generalized Jacobi weights, Christoffel functions, and Jacobi polynomials"
+    authors:
+      - "T. Erdélyi"
+      - "A. P. Magnus"
+      - "P. Nevai"
+    type: "paper"
+    relationship: "background"
+    location: "SIAM J. Math. Anal. 25 (1994), 602–614, Theorem 1. DOI 10.1137/S0036141092236863"
+    note: "Provides explicit uniform bounds for Jacobi polynomials."
+related_formalizations:
+  -
+    id: "https://github.com/davidfgarcia/lean-chenevier-weight"
+    relationship: "builds-on"
+    note: "Folder chenevier-weight-asymptotics, commit b2a133a. Lean proof of Theorem 1, Xu's asymptotic conjecture. This package starts from its definitions and reuses its lemmas."
+status:
+  scope: "The formalization covers the whole of Proposition 10, including both exact coefficient identities, the uniform off-diagonal asymptotic expansion and the lower bound on the upper limit for the diagonal coefficients. The other numbered results of the paper, including Theorem 1 and Theorem A as standalone statements, the general Jacobi-type estimates and the numerical investigations are outside the scope of this submission."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "Classical.choice"
+    - "Quot.sound"
+    - "propext"
+  main_results:
+    -
+      declaration: "proposition_10_sharp_recurrence_coefficient_asymptotics"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "Classical.choice"
+        - "Quot.sound"
+        - "propext"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    -
+      method: "agent"
+      models:
+        - "claude-opus-5-6"
+        - "gpt-6.2-sol"
+      framework: "Galivan, with Codex, Claude Code and formalize-math-paper"
+      tool_setup: "Separate sessions for translation, comparison, blind reading, proof and review"
+    -
+      method: "manual"
+      tool_setup: "The author chose the claims, compared the readings with the paper and edited the public text"
+  notes: "Two models, gpt-6.2-sol and claude-opus-5-6, translated the statements without seeing each other's work. Where these translations differed, each model checked its own against the paper again, with a description of the differences. Lean did not confirm that the two translations of proposition_10_sharp_recurrence_coefficient_asymptotics agree, so the author was shown readings of both. Each reading was written from the Lean alone by the model that had not written it. The author compared the readings with the paper and approved them before any proof was attempted. The proofs were written by gpt-6.2-sol in 1 working session. This work continues earlier formalizations: gpt-6.2-sol started from their approved definitions, and the proofs could use their lemmas. No human Lean review is claimed."
+fidelity:
+  divergences: "The formal statement explicitly establishes the existence of the polynomial families and the integrability of the function defining the asymptotic constant, which are implicit in the paper's proposition. Uniform asymptotic notation is expressed through a positive bounding constant, and the upper-limit inequality is expressed through an equivalent arbitrarily-large-index condition. In the proof of the diagonal lower bound, the formalization replaces the paper's asymptotic evaluation of an infinite sum with an elementary telescoping bound on finite tails. The endpoint ratio asymptotics on which the proposition depends are proved with the lemmas of the earlier formalization of Theorem 1, whose README lists where they depart from the paper. The long proof is divided between SolutionPart1.lean and Solution.lean. Before the proof session, Claude wrote a proof plan. Codex read it, and the finished proof has the same main steps. The mathematical conclusions of Proposition 10 are preserved."
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-6"
+    - "gpt-6.2-sol"
+  notes: "The author checked the mathematical readings of the statements. The models checked the statements and the public text against Palomar's published rules. They also produced the work, so this is not an independent review."
+alignment:
+  statements:
+    -
+      source: "Proposition 10"
+      note: "Notation. For real $q$ and $x$, let $w_q(x)=\\exp\\left(q\\log\\left(\\arcsin(x)/x\\right)\\right)$ if $x\\ne 0$ and $w_q(0)=1$. On $(-1,1)$ this is $\\left(\\arcsin(x)/x\\right)^q$, with the value $1$ at $x=0$. Let $v_q(x)=(1-x)\\,w_q(x)$. Let $J(x)=\\frac{x}{\\sqrt{1-x^2}\\,\\arcsin x}+\\frac{1}{(\\arcsin x)^2}-\\frac{1}{x^2}-1-\\frac{2}{\\pi\\sqrt{1-x^2}}$, and let $K=\\frac{\\gamma+4\\log 2}{\\pi^2}+\\frac{1}{2\\pi}\\int_0^1\\frac{J(x)}{\\sqrt{1-x^2}}\\,dx$, where $\\gamma$ is the Euler-Mascheroni constant and $\\log$ is the natural logarithm. Natural numbers include $0$, and all integrals are Lebesgue integrals over open intervals. Condition (A) on a family of real polynomials $Q_{q,n}$, indexed by all real $q$ and all natural $n$: for every $q$ and $n$, the polynomial $Q_{q,n}$ is monic of degree $n$, satisfies $Q_{q,n}(1)>0$, and for every natural $k<n$ the function $Q_{q,n}(x)\\,x^k\\,w_q(x)$ is integrable on $(-1,1)$ with integral $0$. Condition (B) on a family of real polynomials $p_{q,n}$ and real numbers $a_n(q)$ and $b_n(q)$, indexed by all real $q$ and all natural $n$: for every $q$ and $n$, $p_{q,n}$ has degree $n$ and positive leading coefficient; for every $q$ and all natural $i,j$, the function $p_{q,i}\\,p_{q,j}\\,v_q$ is integrable on $(-1,1)$ with integral $1$ if $i=j$ and $0$ if $i\\ne j$; $a_0(q)=0$ for every $q$; $a_n(q)>0$ for every $q$ and every $n\\ge 1$; and, as an identity of polynomials, $x\\,p_{q,n}=a_{n+1}(q)\\,p_{q,n+1}+b_n(q)\\,p_{q,n}+a_n(q)\\,p_{q,n-1}$ for every $q$ and every $n\\ge 1$, while for $n=0$ the last term is absent, so $x\\,p_{q,0}=a_1(q)\\,p_{q,1}+b_0(q)\\,p_{q,0}$. The statement is the conjunction of the following four assertions. (1) There exists a family $Q$ satisfying (A). (2) There exist $p$, $a$ and $b$ satisfying (B). (3) The function $J(x)/\\sqrt{1-x^2}$ is Lebesgue integrable on $(0,1)$. (4) For every family $Q$ satisfying (A) and every $p$, $a$, $b$ satisfying (B), put $d_n(q)=1-2\\,\\frac{Q_{q,n+1}(1)}{Q_{q,n}(1)}$. Then all three of the following hold. (4a) For every real $q$ and every natural $n\\ge 1$, $a_n(q)^2=\\frac14\\left(1-d_n(q)^2\\right)$ and $b_n(q)=\\frac12\\left(d_n(q)-d_{n+1}(q)\\right)$. (4b) For every real $q_0>0$ there exists a real $C>0$ such that for every real $q$ with $|q|\\le q_0$ and every natural $n\\ge 2$, $$\\left|a_n(q)-a_n(0)-\\frac{q}{4n^3}\\left(\\frac{\\log n}{\\pi^2}+K\\right)\\right|\\le C\\,|q|\\,\\frac{(\\log n)^2}{n^4}.$$ The constant $C$ is chosen after $Q$, $p$, $a$, $b$ and $q_0$, and before $q$ and $n$, so it is uniform in $q$ and $n$. (4c) For every real $q\\ne 0$, every real $\\varepsilon>0$ and every natural $N$, there exists a natural $n$ with $n\\ge N$ and $n\\ge 2$ such that $$\\frac{|q|}{\\pi^2}-\\varepsilon<\\frac{n^3\\,|b_n(q)-b_n(0)|}{\\log n}.$$ Equivalently, the upper limit as $n\\to\\infty$ of the right-hand side is at least $|q|/\\pi^2$, where the value $+\\infty$ is allowed. No upper bound, no limit and no sign of $b_n(q)-b_n(0)$ is asserted."
+      lean: "proposition_10_sharp_recurrence_coefficient_asymptotics"
+      module: "Solution"
+      status: "proved"
