@@ -9,6 +9,7 @@ This repository contains machine-checked Lean 4 proofs of results from the paper
 | [even-factors](even-factors) | Unnumbered remark following Theorem A (general even factors) |
 | [theorem-a](theorem-a) | Theorem A |
 | [proposition-8](proposition-8) | Proposition 8 (Endpoint ratio) |
+| [lemmas-2-and-3](lemmas-2-and-3) | Lemmas 2 and 3 |
 
 Each folder has its own README with the exact statement, the differences from the paper and how it was made.
 
