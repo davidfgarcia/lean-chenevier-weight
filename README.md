@@ -6,6 +6,7 @@ This repository contains machine-checked Lean 4 proofs of results from the paper
 | --- | --- |
 | [chenevier-weight-asymptotics](chenevier-weight-asymptotics) | Theorem 1, which proves Xu's asymptotic conjecture |
 | [proposition-10](proposition-10) | Proposition 10, sharp asymptotics of the recurrence coefficients |
+| [even-factors](even-factors) | Unnumbered remark following Theorem A (general even factors) |
 
 Each folder has its own README with the exact statement, the differences from the paper and how it was made.
 
